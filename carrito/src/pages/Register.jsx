@@ -19,7 +19,7 @@ export default function Register() {
       const data = await res.json();
 
       if (data.msg === 'Usuario creado') {
-        setMensaje('✅ Usuario registrado exitosamente');
+        setMensaje('Usuario registrado exitosamente');
         setUsername('');
         setPassword('');
       } else {

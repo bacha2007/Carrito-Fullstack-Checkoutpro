@@ -24,7 +24,7 @@ function App() {
 
     if (path === '/pago-exitoso') {
       setEstadoPago('exitoso')
-      setRefreshHistorial(prev => prev + 1)  // Refresca historial
+      setRefreshHistorial(prev => prev + 1)  // Refresca el historial
       window.history.replaceState(null, '', '/')
       setTimeout(() => {
         window.location.href = '/'
@@ -100,7 +100,6 @@ function App() {
           )}
           {estadoPago === 'warning' && (
             <div className="alert warning" style={{ textAlign: 'center', padding: '30px' }}>
-              <div style={{ fontSize: '60px' }}>⏳</div>
               <h2 style={{ margin: '10px 0 5px' }}>Pago pendiente</h2>
               <p>Serás redirigido en 5 segundos...</p>
             </div>
