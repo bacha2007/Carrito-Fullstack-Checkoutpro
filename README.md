@@ -1,61 +1,60 @@
+Tienda con integración Mercado Pago
+Este es un proyecto de e-commerce simple que combina un frontend en React y un backend en FastAPI. La idea es que puedas navegar productos, agregarlos al carrito, hacer login y simular un proceso de pago con Mercado Pago (entorno sandbox). El historial de pedidos se guarda localmente con SQLite.
 
-# Carrito - Checkout Pro (Mercado Pago)
+Tecnologías usadas
+Frontend: React (con Vite), hooks personalizados, CSS modular.
 
-Proyecto demo que integra un frontend en React (Vite) con un backend en FastAPI
-para simular un flujo de carrito y pago con Mercado Pago (modo sandbox para
-desarrollo).
+Backend: FastAPI, SQLite, SDK de Mercado Pago.
 
-**Estructura principal**
-- `carrito/` — Frontend React (Vite). Contiene la UI, hooks y llamadas al backend.
-- `backend/` — API en Python (FastAPI). Maneja creación de preferencias, usuarios
-	y almacenamiento simple en `tienda.db`.
+Comunicación: Axios y fetch para consumir la API.
 
-**Dependencias principales**
-- Frontend: `react`, `react-dom`, `vite`, `@mercadopago/sdk-react`, `axios`.
-- Backend: `fastapi`, `uvicorn`, `python-dotenv`, `mercadopago`.
+Instalación y configuración
+Backend
+Crear un entorno virtual (opcional) e instalar dependencias:
 
-**Variables de entorno**
-El backend espera `MERCADOPAGO_TOKEN` para inicializar la SDK. Crea un archivo
-`backend/.env` con la siguiente línea (usar token sandbox durante pruebas):
+bash
+pip install fastapi uvicorn python-dotenv mercadopago
+Crear un archivo .env en la carpeta backend con el siguiente contenido:
 
-```
-MERCADOPAGO_TOKEN=TU_TOKEN_DE_MERCADOPAGO
-```
+text
+MERCADOPAGO_TOKEN=TU_ACCESS_TOKEN
+(Obtené tu token desde el panel de desarrolladores de Mercado Pago.)
 
-**Instalación y ejecución (local)**
+Ejecutar el servidor:
 
-1. Frontend
+bash
+uvicorn main:app --reload --port 8000
+El backend quedará disponible en http://localhost:8000.
 
-```bash
-cd carrito
+Frontend
+Pararse en la carpeta frontend e instalar dependencias:
+
+bash
 npm install
+Iniciar el servidor de desarrollo:
+
+bash
 npm run dev
-# Frontend disponible en http://localhost:5173/
-```
+La aplicación correrá en http://localhost:5173.
 
-2. Backend
+Cómo funciona
+Registro y login: los usuarios se registran con usuario y contraseña (se guardan en texto plano, solo para pruebas). Luego inician sesión y se almacena el nombre en localStorage.
 
-```bash
-cd backend
-# Asegurarse de usar el python correcto (ej: /usr/bin/python3)
-python3 -m pip install --user fastapi uvicorn python-dotenv mercadopago
-/usr/bin/python3 -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
-# API disponible en http://127.0.0.1:8000/
-```
+Productos: se obtienen desde la API pública de DummyJSON. Podés buscar por título.
 
-**Endpoints relevantes (backend)**
-- `GET /` — salud básica
-- `POST /carrito` — crea preferencia de pago (usa Mercado Pago y devuelve
-	`id`, `init_point`, `sandbox_init_point`)
-- `POST /register` — crear usuario
-- `POST /login` — login simple
-- `GET /orders/{username}` — historial de pedidos aprobados
+Carrito: cada producto se agrega con cantidad. El total se actualiza en tiempo real. Los datos del carrito persisten en localStorage.
 
-**Nota sobre la BD**
-El backend usa `tienda.db` en `backend/` para persistir usuarios y pedidos.
+Pago: al confirmar la compra, se envía el carrito al backend junto con el usuario. El backend crea una preferencia en Mercado Pago y devuelve una URL de sandbox. El frontend redirige a esa URL para simular el pago.
 
-**Colaboración**
-Se recomienda que cada colaborador trabaje en su propia rama y abra Pull
-Requests hacia `master` para fusionar sus cambios.
+Historial: después de un pago "exitoso", el backend guarda automáticamente un pedido con estado approved (esto es un mock, no espera la confirmación real del webhook). El frontend muestra ese historial y permite eliminar pedidos.
 
-Si querés que suba este `README.md` al remoto, confirmalo y lo hago.
+Endpoints principales del backend
+Método	Ruta	Descripción
+POST	/carrito	Crea preferencia y guarda pedido
+POST	/register	Registra nuevo usuario
+POST	/login	Valida credenciales
+GET	/orders/{username}	Lista pedidos aprobados del usuario
+DELETE	/orders/{order_id}	Elimina un pedido (con autorización)
+POST	/webhook	Endpoint para notificaciones de MP
+Notas sobre el estado de pago
+Actualmente, el backend guarda el pedido como approved en el mismo momento en que se crea la preferencia. Esto es para simplificar la demo, pero en un entorno real deberías esperar la confirmación vía webhook. Las URLs de retorno (/pago-exitoso, /pago-fallido, /pago-pendiente) están configuradas en el frontend y solo muestran un mensaje temporal; no actualizan el estado del pedido.

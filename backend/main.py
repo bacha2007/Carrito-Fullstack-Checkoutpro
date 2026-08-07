@@ -26,7 +26,7 @@ class Carrito(BaseModel):
 
 app = FastAPI()
 
-# --- Inicializar base de datos ---
+# Inicializar base de datos
 def init_db():
     conn = get_connection()
     cursor = conn.cursor()
@@ -55,8 +55,7 @@ def init_db():
 
 init_db()
 
-# --- Funciones auxiliares para guardar pedidos ---
-# 🔥 PARA DESARROLLO: guardamos directo como 'approved' (sin webhook)
+# Funciones auxiliares para guardar pedidos
 def guardar_pedido_aprobado(username, total, preference_id):
     conn = get_connection()
     cursor = conn.cursor()
@@ -67,7 +66,7 @@ def guardar_pedido_aprobado(username, total, preference_id):
     conn.commit()
     conn.close()
 
-# --- CORS ---
+# CORS
 origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -85,7 +84,7 @@ app.add_middleware(
 def root():
     return {"mensaje": "Backend funcionando"}
 
-# --- Checkout Pro ---
+# Checkout Pro
 @app.post("/carrito")
 def post_carrito(carrito: Carrito):
     preference_data = {
@@ -106,7 +105,6 @@ def post_carrito(carrito: Carrito):
             "failure": "http://localhost:5173/pago-fallido",
             "pending": "http://localhost:5173/pago-pendiente"
         }
-        # 🔥 ELIMINAMOS 'auto_return' para evitar el error
     }
 
     try:
@@ -126,7 +124,6 @@ def post_carrito(carrito: Carrito):
         total = sum(item.unit_price * item.quantity for item in carrito.items)
         preference_id = preference["id"]
 
-        # 🔥 Guardamos como 'approved' directamente (para pruebas)
         guardar_pedido_aprobado(carrito.user, total, preference_id)
 
         return {
@@ -141,13 +138,12 @@ def post_carrito(carrito: Carrito):
             "detalle": str(e)
         }
 
-# --- Webhook (opcional, para producción) ---
+# Webhook
 @app.post("/webhook")
 async def recibir_webhook(request: Request, background_tasks: BackgroundTasks):
-    # ... (mantené tu código de webhook si lo tenés)
     return {"status": "recibido"}
 
-# --- Autenticación ---
+# Autenticación
 class User(BaseModel):
     username: str
     password: str
@@ -182,7 +178,7 @@ def login(user: User):
         return {"msg": "Login correcto", "username": user.username}
     return {"error": "Credenciales inválidas"}
 
-# --- Historial (solo pedidos aprobados) ---
+# Historial (solo pedidos aprobados)
 @app.get("/orders/{username}")
 def get_orders(username: str):
     conn = get_connection()
@@ -195,7 +191,7 @@ def get_orders(username: str):
     conn.close()
     return {"orders": [dict(o) for o in orders]}
 
-# --- Eliminar pedido ---
+# Eliminar pedido
 @app.delete("/orders/{order_id}")
 def delete_order(order_id: int, username: str):
     conn = get_connection()

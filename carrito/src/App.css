@@ -1,4 +1,4 @@
-/* ===== RESET Y FUENTES ===== */
+/* RESET Y FUENTES */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 * {
@@ -14,7 +14,7 @@ body {
   line-height: 1.6;
 }
 
-/* ===== CONTENEDOR PRINCIPAL ===== */
+/* CONTENEDOR PRINCIPAL */
 .app-container {
   max-width: 1400px;
   margin: 0 auto;
@@ -25,7 +25,7 @@ body {
   min-height: 100vh;
 }
 
-/* ===== LOGIN Y REGISTER ===== */
+/* LOGIN Y REGISTER */
 .login-wrapper {
   grid-column: 1 / -1;
   max-width: 480px;
@@ -78,7 +78,7 @@ body {
   margin: -6px 0 4px;
 }
 
-/* ===== INPUTS (SOLUCIÓN PARA TEXTO BLANCO) ===== */
+/* INPUTS */
 input[type="text"],
 input[type="password"],
 input[type="email"],
@@ -105,7 +105,7 @@ input[type="search"]:focus {
   box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 .app-header {
   grid-column: 1 / -1;
   display: flex;
@@ -124,7 +124,7 @@ input[type="search"]:focus {
   color: #1a1a2e;
 }
 
-/* ===== BOTONES ===== */
+/* BOTONES */
 button {
   font-family: inherit;
   font-weight: 600;
@@ -170,7 +170,7 @@ button:disabled {
   box-shadow: 0 6px 16px rgba(0, 102, 255, 0.2);
 }
 
-/* ===== ALERTAS ===== */
+/* ALERTAS */
 .alert {
   grid-column: 1 / -1;
   padding: 14px 24px;
@@ -196,7 +196,7 @@ button:disabled {
   color: #7d6608;
 }
 
-/* ===== PRODUCTOS ===== */
+/* PRODUCTOS */
 .product-list {
   background: white;
   border-radius: 24px;
@@ -278,7 +278,7 @@ button:disabled {
   background: #004bbb;
 }
 
-/* ===== CARRITO (sidebar) ===== */
+/* CARRITO (sidebar) */
 .cart-sidebar {
   background: white;
   border-radius: 24px;
@@ -391,7 +391,7 @@ button:disabled {
   background: #0042a5;
 }
 
-/* ===== HISTORIAL ===== */
+/* HISTORIAL */
 .history-section {
   grid-column: 1 / -1;
   background: white;
@@ -454,7 +454,7 @@ button:disabled {
   background: #fecaca;
 }
 
-/* ===== RESPONSIVE ===== */
+/* RESPONSIVE */
 @media (max-width: 1024px) {
   .app-container {
     grid-template-columns: 1fr;
@@ -504,7 +504,7 @@ button:disabled {
   background: #fecaca;
 }
 
-/* Mejora para el login y register */
+/* login y register */
 .login-form, .register-form {
   display: flex;
   flex-direction: column;

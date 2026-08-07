@@ -29,7 +29,7 @@ export default function useCart() {
         setCart(prevCart => {
             const existing = prevCart.find(item => item.id === product.id);
             if (!existing || existing.cantidad <= 1) {
-                return prevCart; // No hacer nada si la cantidad es 1 o menos
+                return prevCart; // No hace nada si la cantidad es 1 o menos
             }
             return prevCart.map(item =>
                 item.id === product.id
